@@ -872,6 +872,43 @@
    .nav-item { padding: 8px 10px; font-size: 0.65rem; }
    .brand-title { font-size: 0.85rem; }
  }
+
+ /* --- SCRIPT DETAY SAYFASI --- */
+ #tab-scriptdetail .fit-container {
+   gap: 12px;
+ }
+ #tab-scriptdetail .detail-img-box {
+   width: 100%;
+   max-width: 820px;
+   height: calc(100vh - 70px - 210px);
+   min-height: 180px;
+   background: rgba(5, 5, 10, 0.6);
+   border: 1px solid var(--border);
+   border-radius: 8px;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   backdrop-filter: blur(10px);
+   overflow: hidden;
+ }
+ .detail-back-btn {
+   align-self: flex-start;
+   background: transparent;
+   border: 1px solid var(--border);
+   color: #94a3b8;
+   font-family: 'Orbitron', sans-serif;
+   font-size: 0.7rem;
+   letter-spacing: 2px;
+   padding: 8px 14px;
+   border-radius: 4px;
+   cursor: pointer;
+   transition: 0.3s;
+   flex-shrink: 0;
+ }
+ .detail-back-btn:hover {
+   color: var(--primary);
+   border-color: var(--primary);
+ }
  </style>
 </head>
 <body>
@@ -978,7 +1015,7 @@
    
    <div id="menu-list">
      <!-- Universal Script -->
-     <div class="script-card" onclick="recordScriptClick('https://www.mediafire.com/file/iy4qn9f1pc27hxe/KscriptV8.lua/file')">
+     <div class="script-card" onclick="openScript('universal')">
        <img src="./kscriptv73.png" alt="Universal Script" class="script-img" onerror="this.src='./kscriptv73.png'">
        <div class="script-card-content">
          <h3>Universal Script V.8</h3>
@@ -987,7 +1024,7 @@
      </div>
 
      <!-- Driving Empire Script -->
-     <div class="script-card" onclick="recordScriptClick('https://www.mediafire.com/file/7yxzfcasqgz31ba/Kscript+Driving+Empire.lua/file')">
+     <div class="script-card" onclick="openScript('drivingempire')">
        <img src="./Drive empire.png" alt="Driving Empire Script" class="script-img" onerror="this.src='./kscriptv73.png'">
        <div class="script-card-content">
          <h3>Driving Empire Script</h3>
@@ -996,7 +1033,7 @@
      </div>
 
      <!-- +18 Emote -->
-     <div class="script-card" onclick="recordScriptClick('https://www.mediafire.com/file/jwdz7nrzq04iwj6/+18+script.lua/file')">
+     <div class="script-card" onclick="openScript('emote18')">
        <img src="./+18.png" alt="+18 Emote Script" class="script-img" onerror="this.src='./kscriptv73.png'">
        <div class="script-card-content">
          <h3>+18 Emote</h3>
@@ -1005,7 +1042,7 @@
      </div>
 
      <!-- C00lkid Gui -->
-     <div class="script-card" onclick="recordScriptClick('https://www.mediafire.com/file/96v5x1hz1bz1g64/c00lkid_Gu%25C4%25B1.lua/file')">
+     <div class="script-card" onclick="openScript('c00lkid')">
        <img src="./coolkid.png" alt="C00lkid Gui" class="script-img" onerror="this.src='./kscriptv73.png'">
        <div class="script-card-content">
          <h3>C00lkid Gui</h3>
@@ -1014,7 +1051,7 @@
      </div>
 
      <!-- Murder Mystery 2 Script V5 -->
-     <div class="script-card" onclick="recordScriptClick('https://www.mediafire.com/file/2whwyfvxdkoot3g/Mm2_Script_V5.lua/file')">
+     <div class="script-card" onclick="openScript('mm2')">
        <img src="./MM2 V5.png" alt="Murder Mystery 2" class="script-img" onerror="this.src='./kscriptv73.png'">
        <div class="script-card-content">
          <h3>Murder Mystery 2 Script V5</h3>
@@ -1023,7 +1060,7 @@
      </div>
 
      <!-- Fling Script -->
-     <div class="script-card" onclick="recordScriptClick('https://www.mediafire.com/file/2ngkacntgm5pg68/Fling_script_By_kscript.lua/file')">
+     <div class="script-card" onclick="openScript('fling')">
        <img src="./Fling.png" alt="Fling Script" class="script-img" onerror="this.src='./kscriptv73.png'">
        <div class="script-card-content">
          <h3>Fling Script</h3>
@@ -1032,7 +1069,7 @@
      </div>
     
      <!-- Car-Motorcycle Script -->
-     <div class="script-card" onclick="recordScriptClick('https://www.mediafire.com/file/trpzxy2dtab6txm/Car-Motorcycle_Booster.lua/file')">
+     <div class="script-card" onclick="openScript('carboost')">
        <img src="./Car Booster.png" alt="Car-Motorcycle Script" class="script-img" onerror="this.src='./kscriptv73.png'">
        <div class="script-card-content">
          <h3>Car-Motorcycle Script</h3>
@@ -1041,7 +1078,7 @@
      </div>
 
      <!-- Auto Clicker Script -->
-     <div class="script-card" onclick="recordScriptClick('https://www.mediafire.com/file/rgljic44rn6h3d7/Autoclicker.lua/file')">
+     <div class="script-card" onclick="openScript('autoclicker')">
        <img src="./AutoClick.png" alt="Auto Clicker Script" class="script-img" onerror="this.src='./kscriptv73.png'">
        <div class="script-card-content">
          <h3>Auto Clicker Script</h3>
@@ -1050,7 +1087,7 @@
      </div>
 
      <!-- Race Suit Script -->
-     <div class="script-card" onclick="recordScriptClick('https://www.mediafire.com/file/tnlfochk5fx92wc/Race_Suit.lua/file')">
+     <div class="script-card" onclick="openScript('racesuit')">
        <img src="./Race Suit.png" alt="Race Suit Script" class="script-img" onerror="this.src='./kscriptv73.png'">
        <div class="script-card-content">
          <h3>Race Suit Script</h3>
@@ -1059,7 +1096,7 @@
      </div>
 
      <!-- Emote Script -->
-     <div class="script-card" onclick="recordScriptClick('https://www.mediafire.com/file/wu8oxy59n0q7ld2/Emote+Script.lua/file')">
+     <div class="script-card" onclick="openScript('emote')">
        <img src="./Emote.png" alt="Emote Script" class="script-img" onerror="this.src='./kscriptv73.png'">
        <div class="script-card-content">
          <h3>Emote Script</h3>
@@ -1068,7 +1105,7 @@
      </div>
 
      <!-- Anti Fling Script -->
-     <div class="script-card" onclick="recordScriptClick('https://www.mediafire.com/file/jaf5eztsct4vczs/AntiFling.lua/file')">
+     <div class="script-card" onclick="openScript('antifling')">
        <img src="./Antifling.png" alt="Anti Fling Script" class="script-img" onerror="this.src='./kscriptv73.png'">
        <div class="script-card-content">
          <h3>Anti Fling Script</h3>
@@ -1077,7 +1114,7 @@
      </div>
 
      <!-- Car-Moto Route Farm Script -->
-     <div class="script-card" onclick="recordScriptClick('https://www.mediafire.com/file/43803u9od2gcjad/Car-Moto_Route_Farm.lua/file')">
+     <div class="script-card" onclick="openScript('routefarm')">
        <img src="./Route Farm.png" alt="Car-Moto Route Farm Script" class="script-img" onerror="this.src='./kscriptv73.png'">
        <div class="script-card-content">
          <h3>Car-Moto Route Farm Script</h3>
@@ -1086,7 +1123,7 @@
      </div>
     
      <!-- Universal Aimbot Script -->
-    <div class="script-card" onclick="recordScriptClick('https://www.mediafire.com/file/6phh4veltdv9vcb/Un%C4%B1versal+Fps+Script.lua/file')">
+    <div class="script-card" onclick="openScript('aimbot')">
        <img src="./Universal Aimbot Script.png" alt="Universal Aimbot Script" class="script-img" onerror="this.src='./kscriptv73.png'">
        <div class="script-card-content">
          <h3>Universal Aimbot Script</h3>
@@ -1095,7 +1132,7 @@
      </div>
 
     <!-- Blox Fruit Script -->
-    <div class="script-card" onclick="recordScriptClick('https://www.mediafire.com/file/keyk2rl6jrwk36l/BloxFruitV2.lua/file')">
+    <div class="script-card" onclick="openScript('bloxfruit')">
        <img src="./Bloxfruit.png" alt="Blox Fruit Script" class="script-img" onerror="this.src='./kscriptv73.png'">
        <div class="script-card-content">
          <h3>Blox Fruit Script</h3>
@@ -1104,7 +1141,7 @@
      </div>
 
     <!-- Keystrokes Script -->
-    <div class="script-card" onclick="recordScriptClick('https://www.mediafire.com/file/d17d2me0ol4kz39/Keystrokes.lua/file')">
+    <div class="script-card" onclick="openScript('keystrokes')">
        <img src="./Keystrokes.png" alt="Keystrokes Script" class="script-img" onerror="this.src='./kscriptv73.png'">
        <div class="script-card-content">
          <h3>Keystrokes Script</h3>
@@ -1114,6 +1151,22 @@
 
      <!-- Sonuç yok mesajı -->
      <div id="no-script-result">No script found.</div>
+   </div>
+ </div>
+
+ <!-- SCRIPT DETAY -->
+ <div id="tab-scriptdetail" class="page-tab fit-screen-page">
+   <div class="fit-container">
+     <button class="detail-back-btn" onclick="switchTab('scripts')">
+       <i class="fa-solid fa-arrow-left"></i> BACK
+     </button>
+     <h2 class="fit-title" id="detail-title">SCRIPT</h2>
+     <div class="detail-img-box">
+       <img id="detail-img" src="./kscriptv73.png" alt="Script Preview" class="fit-img" onerror="this.src='./kscriptv73.png'">
+     </div>
+     <button class="download-action-btn" id="detail-copy-btn" onclick="copyCurrentScript()">
+       <i class="fa-solid fa-copy"></i> COPY SCRIPT
+     </button>
    </div>
  </div>
  
@@ -1260,6 +1313,75 @@
      input.addEventListener('input', runSearch);
    })();
    // ----------------------
+
+   // ---- SCRIPT VERİLERİ ----
+   // >>> BURADAKİ loadstring KISIMLARINI KENDİ SCRIPTLERİNLE DEĞİŞTİR <<<
+   const SCRIPTS = {
+     universal:    { title: 'Universal Script V.8',       img: './kscriptv73.png',             loadstring: `loadstring(game:HttpGet("BURAYA_LINK"))()` },
+     drivingempire:{ title: 'Driving Empire Script',      img: './Drive empire.png',           loadstring: `loadstring(game:HttpGet("BURAYA_LINK"))()` },
+     emote18:      { title: '+18 Emote',                  img: './+18.png',                    loadstring: `loadstring(game:HttpGet("BURAYA_LINK"))()` },
+     c00lkid:      { title: 'C00lkid Gui',                img: './coolkid.png',                loadstring: `loadstring(game:HttpGet("BURAYA_LINK"))()` },
+     mm2:          { title: 'Murder Mystery 2 Script V5', img: './MM2 V5.png',                 loadstring: `loadstring(game:HttpGet("BURAYA_LINK"))()` },
+     fling:        { title: 'Fling Script',               img: './Fling.png',                  loadstring: `loadstring(game:HttpGet("BURAYA_LINK"))()` },
+     carboost:     { title: 'Car-Motorcycle Script',      img: './Car Booster.png',            loadstring: `loadstring(game:HttpGet("BURAYA_LINK"))()` },
+     autoclicker:  { title: 'Auto Clicker Script',        img: './AutoClick.png',              loadstring: `loadstring(game:HttpGet("BURAYA_LINK"))()` },
+     racesuit:     { title: 'Race Suit Script',           img: './Race Suit.png',              loadstring: `loadstring(game:HttpGet("BURAYA_LINK"))()` },
+     emote:        { title: 'Emote Script',               img: './Emote.png',                  loadstring: `loadstring(game:HttpGet("BURAYA_LINK"))()` },
+     antifling:    { title: 'Anti Fling Script',          img: './Antifling.png',              loadstring: `loadstring(game:HttpGet("BURAYA_LINK"))()` },
+     routefarm:    { title: 'Car-Moto Route Farm Script', img: './Route Farm.png',             loadstring: `loadstring(game:HttpGet("BURAYA_LINK"))()` },
+     aimbot:       { title: 'Universal Aimbot Script',    img: './Universal Aimbot Script.png',loadstring: `loadstring(game:HttpGet("BURAYA_LINK"))()` },
+     bloxfruit:    { title: 'Blox Fruit Script',          img: './Bloxfruit.png',              loadstring: `loadstring(game:HttpGet("BURAYA_LINK"))()` },
+     keystrokes:   { title: 'Keystrokes Script',          img: './Keystrokes.png',             loadstring: `loadstring(game:HttpGet("BURAYA_LINK"))()` }
+   };
+
+   let currentScriptKey = null;
+
+   function openScript(key) {
+     const data = SCRIPTS[key];
+     if (!data) return;
+     currentScriptKey = key;
+
+     document.getElementById('detail-title').textContent = data.title;
+     document.getElementById('detail-img').src = data.img;
+     document.getElementById('detail-copy-btn').innerHTML = '<i class="fa-solid fa-copy"></i> COPY SCRIPT';
+
+     document.querySelectorAll('.page-tab').forEach(tab => tab.classList.remove('active-tab'));
+     document.getElementById('tab-scriptdetail').classList.add('active-tab');
+     // Navbar'da SCRIPTS aktif kalsın
+     document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+     document.getElementById('nav-scripts').classList.add('active');
+     window.scrollTo(0, 0);
+   }
+
+   function copyCurrentScript() {
+     const data = SCRIPTS[currentScriptKey];
+     if (!data) return;
+     const btn = document.getElementById('detail-copy-btn');
+
+     const done = () => {
+       showToast("✓ Script copied to clipboard!");
+       btn.innerHTML = '<i class="fa-solid fa-check"></i> COPIED!';
+       setTimeout(() => { btn.innerHTML = '<i class="fa-solid fa-copy"></i> COPY SCRIPT'; }, 2000);
+     };
+
+     if (navigator.clipboard && window.isSecureContext) {
+       navigator.clipboard.writeText(data.loadstring).then(done).catch(() => fallbackCopy(data.loadstring, done));
+     } else {
+       fallbackCopy(data.loadstring, done);
+     }
+   }
+
+   function fallbackCopy(text, cb) {
+     const ta = document.createElement('textarea');
+     ta.value = text;
+     ta.style.position = 'fixed';
+     ta.style.opacity = '0';
+     document.body.appendChild(ta);
+     ta.select();
+     try { document.execCommand('copy'); cb(); } catch (e) { showToast("Copy failed!"); }
+     document.body.removeChild(ta);
+   }
+   // -------------------------
 
    function switchTab(tabName) {
      document.querySelectorAll('.page-tab').forEach(tab => {
