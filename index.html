@@ -1123,7 +1123,7 @@
      </div>
     
      <!-- Universal Aimbot Script -->
-    <div class="script-card" onclick="openScript('aimbot')">
+     <div class="script-card" onclick="openScript('aimbot')">
        <img src="./Universal Aimbot Script.png" alt="Universal Aimbot Script" class="script-img" onerror="this.src='./kscriptv73.png'">
        <div class="script-card-content">
          <h3>Universal Aimbot Script</h3>
@@ -1131,8 +1131,8 @@
        </div>
      </div>
 
-    <!-- Blox Fruit Script -->
-    <div class="script-card" onclick="openScript('bloxfruit')">
+     <!-- Blox Fruit Script -->
+     <div class="script-card" onclick="openScript('bloxfruit')">
        <img src="./Bloxfruit.png" alt="Blox Fruit Script" class="script-img" onerror="this.src='./kscriptv73.png'">
        <div class="script-card-content">
          <h3>Blox Fruit Script</h3>
@@ -1140,12 +1140,21 @@
        </div>
      </div>
 
-    <!-- Keystrokes Script -->
-    <div class="script-card" onclick="openScript('keystrokes')">
+     <!-- Keystrokes Script -->
+     <div class="script-card" onclick="openScript('keystrokes')">
        <img src="./Keystrokes.png" alt="Keystrokes Script" class="script-img" onerror="this.src='./kscriptv73.png'">
        <div class="script-card-content">
          <h3>Keystrokes Script</h3>
          <p>It Shows What You Did</p>
+       </div>
+     </div>
+
+     <!-- Restaurant Tycoon 3 Script -->
+     <div class="script-card" onclick="openScript('restauranttycoon3')">
+       <img src="./Restaurant Tycoon 3.png" alt="Restaurant Tycoon 3 Script" class="script-img" onerror="this.src='./kscriptv73.png'">
+       <div class="script-card-content">
+         <h3>Restaurant Tycoon 3 Script</h3>
+         <p>The Script Of Restaurant Tycoon 3 Game İn Roblox</p>
        </div>
      </div>
 
@@ -1317,36 +1326,38 @@
    // ---- SCRIPT VERİLERİ ----
    // >>> BURADAKİ loadstring KISIMLARINI KENDİ SCRIPTLERİNLE DEĞİŞTİR <<<
    const SCRIPTS = {
-     universal:    { title: 'Universal Script V.8',       img: './kscriptv73.png',             loadstring: `--[[ Universal V8 ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
+     universal:         { title: 'Universal Script V.8',       img: './kscriptv73.png',             loadstring: `--[[ Universal V8 ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
 loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/Universal"))()` },
-     drivingempire:{ title: 'Driving Empire Script',      img: './Drive empire.png',           loadstring: `--[[ Driving Empire Script ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
+     drivingempire:     { title: 'Driving Empire Script',      img: './Drive empire.png',           loadstring: `--[[ Driving Empire Script ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
 loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/Driving%20Empire"))()` },
-     emote18:      { title: '+18 Emote',                  img: './+18.png',                    loadstring: `--[[ +18 Script ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
+     emote18:           { title: '+18 Emote',                  img: './+18.png',                    loadstring: `--[[ +18 Script ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
 loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/%2B18%20Script"))()` },
-     c00lkid:      { title: 'C00lkid Gui',                img: './coolkid.png',                loadstring: `--[[ c00lkid Script ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
+     c00lkid:           { title: 'C00lkid Gui',                img: './coolkid.png',                loadstring: `--[[ c00lkid Script ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
 loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/c00lkid"))()` },
-     mm2:          { title: 'Murder Mystery 2 Script V5', img: './MM2 V5.png',                 loadstring: `--[[ MM2 Script V5 ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
+     mm2:               { title: 'Murder Mystery 2 Script V5', img: './MM2 V5.png',                 loadstring: `--[[ MM2 Script V5 ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
 loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/Mm2%20V5"))()` },
-     fling:        { title: 'Fling Script',               img: './Fling.png',                  loadstring: `--[[ Fling Script ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
+     fling:             { title: 'Fling Script',               img: './Fling.png',                  loadstring: `--[[ Fling Script ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
 loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/Fling"))()` },
-     carboost:     { title: 'Car-Motorcycle Script',      img: './Car Booster.png',            loadstring: `--[[ Car-Motorcycle Booster ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
+     carboost:          { title: 'Car-Motorcycle Script',      img: './Car Booster.png',            loadstring: `--[[ Car-Motorcycle Booster ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
 loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/Car-Moto%20Booster"))()` },
-     autoclicker:  { title: 'Auto Clicker Script',        img: './AutoClick.png',              loadstring: `--[[ AutoClicker Script ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
+     autoclicker:       { title: 'Auto Clicker Script',        img: './AutoClick.png',              loadstring: `--[[ AutoClicker Script ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
 loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/AutoClicker"))()` },
-     racesuit:     { title: 'Race Suit Script',           img: './Race Suit.png',              loadstring: `--[[ Race Suit Script ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
+     racesuit:          { title: 'Race Suit Script',           img: './Race Suit.png',              loadstring: `--[[ Race Suit Script ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
 loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/Race%20Suit"))()` },
-     emote:        { title: 'Emote Script',               img: './Emote.png',                  loadstring: `--[[ Emote Script ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
+     emote:             { title: 'Emote Script',               img: './Emote.png',                  loadstring: `--[[ Emote Script ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
 loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/Emote%20Script"))()` },
-     antifling:    { title: 'Anti Fling Script',          img: './Antifling.png',              loadstring: `--[[ Anti Fling Script ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
+     antifling:         { title: 'Anti Fling Script',          img: './Antifling.png',              loadstring: `--[[ Anti Fling Script ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
 loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/AntiFling"))()` },
-     routefarm:    { title: 'Car-Moto Route Farm Script', img: './Route Farm.png',             loadstring: `--[[ Car/Moto Route Script ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
+     routefarm:         { title: 'Car-Moto Route Farm Script', img: './Route Farm.png',             loadstring: `--[[ Car/Moto Route Script ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
 loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/Route%20Farm"))()` },
-     aimbot:       { title: 'Universal Aimbot Script',    img: './Universal Aimbot Script.png',loadstring: `--[[ Universal Fps Script ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
+     aimbot:            { title: 'Universal Aimbot Script',    img: './Universal Aimbot Script.png',loadstring: `--[[ Universal Fps Script ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
 loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/Universal%20Fps"))()` },
-     bloxfruit:    { title: 'Blox Fruit Script',          img: './Bloxfruit.png',              loadstring: `--[[ BloxFruit ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
+     bloxfruit:         { title: 'Blox Fruit Script',          img: './Bloxfruit.png',              loadstring: `--[[ BloxFruit ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
 loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/BloxFruit"))()` },
-     keystrokes:   { title: 'Keystrokes Script',          img: './Keystrokes.png',             loadstring: `--[[ Keystrokes Script ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
-loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/Keystrokes"))()` }
+     keystrokes:        { title: 'Keystrokes Script',          img: './Keystrokes.png',             loadstring: `--[[ Keystrokes Script ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
+loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/Keystrokes"))()` },
+     restauranttycoon3: { title: 'Restaurant Tycoon 3 Script', img: './Restaurant Tycoon 3.png',    loadstring: `--[[ Restaurant Tycoon 3 ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
+loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/Restaurant%20Tycoon%203"))()` }
    };
 
    let currentScriptKey = null;
