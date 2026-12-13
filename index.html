@@ -1158,6 +1158,15 @@
        </div>
      </div>
 
+     <!-- Executor Script -->
+     <div class="script-card" onclick="openScript('executorscript')">
+       <img src="./Executor Script.png" alt="Executor Script" class="script-img" onerror="this.src='./kscriptv73.png'">
+       <div class="script-card-content">
+         <h3>Executor Script</h3>
+         <p>This İs A Kscript Executor Script</p>
+       </div>
+     </div>
+
      <!-- Sonuç yok mesajı -->
      <div id="no-script-result">No script found.</div>
    </div>
@@ -1354,7 +1363,9 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscript
      keystrokes:        { title: 'Keystrokes Script',          img: './Keystrokes.png',             loadstring: `--[[ Keystrokes Script ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
 loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/Keystrokes"))()` },
      restauranttycoon3: { title: 'Restaurant Tycoon 3 Script', img: './Restaurant Tycoon 3.png',    loadstring: `--[[ Restaurant Tycoon 3 ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
-loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/Restaurant%20Tycoon%203"))()` }
+loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/Restaurant%20Tycoon%203"))()` },
+     executorscript:    { title: 'Executor Script',            img: './Executor Script.png',        loadstring: `--[[ Kscript Executor ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
+loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/Executor"))()` }
    };
 
    let currentScriptKey = null;
