@@ -286,14 +286,26 @@
  }
 
  .page-tab {
-   margin-top: 70px;
+   position: fixed;
+   top: 70px;
+   left: 0;
    width: 100%;
    height: calc(100vh - 70px);
-   display: none;
+   opacity: 0;
+   visibility: hidden;
+   pointer-events: none;
+   transform: translateY(12px);
+   transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+               transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+               visibility 0.35s ease;
    overflow: hidden;
  }
 
  .page-tab.active-tab {
+   opacity: 1;
+   visibility: visible;
+   pointer-events: auto;
+   transform: translateY(0);
    display: block;
  }
 
@@ -305,13 +317,17 @@
    display: none;
  }
 
- #tab-home.active-tab {
+ #tab-home {
    display: flex;
    flex-direction: column;
    justify-content: center;
    align-items: center;
    padding: 40px 20px;
    overflow-y: auto !important;
+ }
+
+ #tab-home.active-tab {
+   display: flex;
  }
 
  .home-content-wrapper {
@@ -442,6 +458,7 @@
 
  #tab-scripts {
    overflow-y: auto !important;
+   scroll-behavior: smooth;
    padding: 30px 20px;
  }
 
@@ -560,7 +577,7 @@
  .fit-screen-page {
    height: calc(100vh - 70px);
    overflow: hidden !important;
-   display: none;
+   display: flex;
    flex-direction: column;
    justify-content: center;
    align-items: center;
@@ -674,7 +691,7 @@
 
  #tab-reviews {
    padding: 20px;
-   display: none;
+   display: flex;
    flex-direction: column;
    justify-content: center;
    align-items: center;
@@ -1167,15 +1184,6 @@
        </div>
      </div>
 
-     <!-- NPC Sniper Script -->
-     <div class="script-card" onclick="openScript('npcsniper')">
-       <img src="./NPC Sniper.png" alt="NPC Sniper Script" class="script-img" onerror="this.src='./kscriptv73.png'">
-       <div class="script-card-content">
-         <h3>NPC Sniper Script</h3>
-         <p>NPC Sniper Script</p>
-       </div>
-     </div>
-
      <!-- Sonuç yok mesajı -->
      <div id="no-script-result">No script found.</div>
    </div>
@@ -1340,6 +1348,52 @@
      input.addEventListener('input', runSearch);
    })();
    // ----------------------
+
+   // ---- SOFT & YUMUŞAK KAYDIRMA (SCRIPTS) ----
+   (function initSmoothScroll() {
+     const scriptsTab = document.getElementById('tab-scripts');
+     if (!scriptsTab) return;
+
+     let targetScroll = scriptsTab.scrollTop;
+     let currentScroll = scriptsTab.scrollTop;
+     let isAnimating = false;
+
+     function animateScroll() {
+       const diff = targetScroll - currentScroll;
+       if (Math.abs(diff) > 0.5) {
+         currentScroll += diff * 0.1;
+         scriptsTab.scrollTop = currentScroll;
+         requestAnimationFrame(animateScroll);
+       } else {
+         currentScroll = targetScroll;
+         scriptsTab.scrollTop = currentScroll;
+         isAnimating = false;
+       }
+     }
+
+     scriptsTab.addEventListener('wheel', (e) => {
+       e.preventDefault();
+       if (!isAnimating) {
+         currentScroll = scriptsTab.scrollTop;
+         targetScroll = currentScroll;
+       }
+       const maxScroll = scriptsTab.scrollHeight - scriptsTab.clientHeight;
+       targetScroll = Math.max(0, Math.min(maxScroll, targetScroll + e.deltaY));
+       if (!isAnimating) {
+         isAnimating = true;
+         requestAnimationFrame(animateScroll);
+       }
+     }, { passive: false });
+
+     scriptsTab.addEventListener('scroll', () => {
+       if (!isAnimating) {
+         currentScroll = scriptsTab.scrollTop;
+         targetScroll = currentScroll;
+       }
+     });
+   })();
+   // ------------------------------------------
+
    const SCRIPTS = {
      universal:         { title: 'Universal Script V.8',       img: './kscriptv73.png',             loadstring: `--[[ Universal V8 ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
 loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/Universal"))()` },
@@ -1374,9 +1428,7 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscript
      restauranttycoon3: { title: 'Restaurant Tycoon 3 Script', img: './Restaurant Tycoon 3.png',    loadstring: `--[[ Restaurant Tycoon 3 ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
 loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/Restaurant%20Tycoon%203"))()` },
      executorscript:    { title: 'Executor Script',            img: './Executor Script.png',        loadstring: `--[[ Kscript Executor ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
-loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/Executor"))()` },
-     npcsniper:         { title: 'NPC Sniper Script',          img: './NPC Sniper.png',           loadstring: `--[[ NPC ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
-loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/NPC%20SN%C4%B0PER"))()` }
+loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/Executor"))()` }
    };
 
    let currentScriptKey = null;
