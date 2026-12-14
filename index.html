@@ -1167,6 +1167,15 @@
        </div>
      </div>
 
+     <!-- NPC Sniper Script -->
+     <div class="script-card" onclick="openScript('npcsniper')">
+       <img src="./NPC Sniper.png" alt="NPC Sniper Script" class="script-img" onerror="this.src='./kscriptv73.png'">
+       <div class="script-card-content">
+         <h3>NPC Sniper Script</h3>
+         <p>NPC Sniper Script</p>
+       </div>
+     </div>
+
      <!-- Sonuç yok mesajı -->
      <div id="no-script-result">No script found.</div>
    </div>
@@ -1365,7 +1374,9 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscript
      restauranttycoon3: { title: 'Restaurant Tycoon 3 Script', img: './Restaurant Tycoon 3.png',    loadstring: `--[[ Restaurant Tycoon 3 ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
 loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/Restaurant%20Tycoon%203"))()` },
      executorscript:    { title: 'Executor Script',            img: './Executor Script.png',        loadstring: `--[[ Kscript Executor ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
-loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/Executor"))()` }
+loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/Executor"))()` },
+     npcsniper:         { title: 'NPC Sniper Script',          img: './NPC Sniper.png',           loadstring: `--[[ NPC ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
+loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/NPC%20SN%C4%B0PER"))()` }
    };
 
    let currentScriptKey = null;
