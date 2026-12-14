@@ -458,7 +458,6 @@
 
  #tab-scripts {
    overflow-y: auto !important;
-   scroll-behavior: smooth;
    padding: 30px 20px;
  }
 
@@ -487,7 +486,6 @@
    font-family: var(--font-code);
    font-size: 0.8rem;
    letter-spacing: 1px;
-   backdrop-filter: blur(10px);
    transition: 0.3s;
  }
  #script-search:focus {
@@ -518,7 +516,7 @@
  }
 
  .script-card { 
-   background: rgba(5, 5, 8, 0.6); 
+   background: rgba(5, 5, 8, 0.85); 
    border: 1px solid var(--border); 
    border-radius: 6px;
    transition: all 0.3s ease; 
@@ -528,7 +526,6 @@
    text-align: left;
    position: relative;
    overflow: hidden;
-   backdrop-filter: blur(10px);
    display: flex;
    flex-direction: column;
  }
@@ -565,7 +562,7 @@
  .script-card:hover::after { width: 100%; }
 
  .script-card:hover { 
-   background: rgba(0, 242, 255, 0.02);
+   background: rgba(0, 242, 255, 0.04);
    border-color: var(--primary);
    transform: translateY(-4px);
    box-shadow: 0 10px 25px rgba(0, 242, 255, 0.12);
@@ -1354,43 +1351,35 @@
      const scriptsTab = document.getElementById('tab-scripts');
      if (!scriptsTab) return;
 
-     let targetScroll = scriptsTab.scrollTop;
-     let currentScroll = scriptsTab.scrollTop;
-     let isAnimating = false;
+     let targetScroll = 0;
+     let currentScroll = 0;
+     let rafId = null;
 
-     function animateScroll() {
+     function step() {
        const diff = targetScroll - currentScroll;
-       if (Math.abs(diff) > 0.5) {
-         currentScroll += diff * 0.1;
-         scriptsTab.scrollTop = currentScroll;
-         requestAnimationFrame(animateScroll);
-       } else {
+       if (Math.abs(diff) < 0.4) {
          currentScroll = targetScroll;
          scriptsTab.scrollTop = currentScroll;
-         isAnimating = false;
+         rafId = null;
+         return;
        }
+       currentScroll += diff * 0.14;
+       scriptsTab.scrollTop = currentScroll;
+       rafId = requestAnimationFrame(step);
      }
 
      scriptsTab.addEventListener('wheel', (e) => {
        e.preventDefault();
-       if (!isAnimating) {
+       if (!rafId) {
          currentScroll = scriptsTab.scrollTop;
          targetScroll = currentScroll;
        }
        const maxScroll = scriptsTab.scrollHeight - scriptsTab.clientHeight;
        targetScroll = Math.max(0, Math.min(maxScroll, targetScroll + e.deltaY));
-       if (!isAnimating) {
-         isAnimating = true;
-         requestAnimationFrame(animateScroll);
+       if (!rafId) {
+         rafId = requestAnimationFrame(step);
        }
      }, { passive: false });
-
-     scriptsTab.addEventListener('scroll', () => {
-       if (!isAnimating) {
-         currentScroll = scriptsTab.scrollTop;
-         targetScroll = currentScroll;
-       }
-     });
    })();
    // ------------------------------------------
 
