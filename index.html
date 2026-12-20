@@ -1,159 +1,3 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
- <meta charset="UTF-8">
- <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
- <title>Kscript</title>
-
- <!-- Already-verified visitors: hide gate + intro instantly (no flash on refresh) -->
- <script>
-   try { if (sessionStorage.getItem('ks_verified') === 'true') document.documentElement.classList.add('ks-verified'); } catch (e) {}
- </script>
-
- <!-- SEO + Discord / Instagram / YouTube embed (OpenGraph) -->
- <!-- NOTE: og:image and og:url must be absolute URLs. Update them if your Pages URL is different. -->
- <meta name="description" content="Kscript.gg - Scripts, Executor, Spoofer and Data Cleaner. Whatever you want, all in one place.">
- <meta name="theme-color" content="#00f2ff">
- <meta name="color-scheme" content="dark">
- <meta property="og:type" content="website">
- <meta property="og:site_name" content="Kscript.gg">
- <meta property="og:title" content="Kscript.gg | Scripts, Executor &amp; Spoofer">
- <meta property="og:description" content="Scripts/Executor/Spoofer Whatever You Want. Free Roblox scripts, executor, spoofer and data cleaner.">
- <meta property="og:image" content="https://kerimgg.github.io/kscript-gg/kscriptv73.png">
- <meta property="og:image:alt" content="Kscript.gg preview">
- <meta property="og:url" content="https://kerimgg.github.io/kscript-gg/">
- <meta name="twitter:card" content="summary_large_image">
- <meta name="twitter:title" content="Kscript.gg | Scripts, Executor &amp; Spoofer">
- <meta name="twitter:description" content="Scripts/Executor/Spoofer Whatever You Want.">
- <meta name="twitter:image" content="https://kerimgg.github.io/kscript-gg/kscriptv73.png">
-
- <!-- Logo resmi kscript logo.png olarak güncellendi -->
- <link rel="icon" type="image/x-icon" href="./kscript-circle.ico">
- <link rel="preconnect" href="https://fonts.googleapis.com">
- <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
- <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
- <style>
- :root { 
-   --primary: #00f2ff; 
-   --secondary: #8b5cf6;  
-   --datacleaner: #888888;
-   --bg: #020204; 
-   --glass: rgba(5, 5, 10, 0.65);
-   --border: rgba(0, 242, 255, 0.12);
-   --border-hover: rgba(0, 242, 255, 0.4);
-   --font-code: 'Fira Code', monospace;
-   --star: #00f2ff;
-   --star-off: #2a2a35;
-   --nav-h: 70px;
-   --vh-full: 100vh;
- }
- @supports (height: 100dvh) {
-   :root { --vh-full: 100dvh; }
- }
- 
- * { box-sizing: border-box; margin: 0; padding: 0; }
- html, body { 
-   background-color: var(--bg);
-   color: #f8fafc; 
-   font-family: 'Inter', sans-serif; 
-   overflow: hidden !important; 
-   height: var(--vh-full);
-   width: 100%;
-   -webkit-tap-highlight-color: transparent;
-   overscroll-behavior: none;
-   background-image: 
-    radial-gradient(circle at 50% 30%, rgba(139, 92, 246, 0.08) 0%, transparent 55%),
-    radial-gradient(circle at 50% 70%, rgba(0, 242, 255, 0.05) 0%, transparent 60%),
-    linear-gradient(to bottom, #020204 0%, #050508 100%);
- }
- /* Already verified: skip gate + intro instantly */
- .ks-verified #security-gate,
- .ks-verified #intro-overlay { display: none !important; }
-
- /* --- INTRO OVERLAY STYLES --- */
- #intro-overlay {
-   position: fixed;
-   top: 0;
-   left: 0;
-   width: 100%;
-   height: 100%;
-   background-color: #020204;
-   z-index: 999998;
-   display: flex;
-   justify-content: center;
-   align-items: center;
-   opacity: 1;
-   transition: opacity 0.4s ease;
- }
- .intro-content {
-   position: relative;
-   display: flex;
-   justify-content: center;
-   align-items: center;
-   width: 100%;
-   padding: 0 20px;
-   text-align: center;
- }
- .intro-subtitle, .intro-brand {
-   opacity: 0;
-   transform: scale(0.9);
- }
- #intro-overlay.play-intro .intro-subtitle {
-   animation: introTextFade 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
- }
- #intro-overlay.play-intro .intro-brand {
-   animation: brandFade 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.95s forwards;
- }
- .intro-subtitle {
-   color: #e2e8f0;
-   font-family: 'Orbitron', sans-serif;
-   font-size: clamp(1.2rem, 3vw, 2rem);
-   letter-spacing: 4px;
-   text-shadow: 0 0 20px rgba(0, 242, 255, 0.6), 0 0 40px rgba(0, 242, 255, 0.2);
- }
- .intro-brand {
-   position: absolute;
-   font-family: 'Orbitron', sans-serif;
-   font-size: clamp(2rem, 5vw, 3.5rem);
-   font-weight: 900;
-   letter-spacing: 8px;
-   color: #fff;
-   text-shadow: 0 0 25px rgba(0, 242, 255, 0.8), 0 0 50px rgba(139, 92, 246, 0.5);
- }
- .intro-skip {
-   position: absolute;
-   right: 28px;
-   bottom: 28px;
-   background: rgba(0, 242, 255, 0.04);
-   border: 1px solid rgba(0, 242, 255, 0.35);
-   color: var(--primary);
-   font-family: 'Orbitron', sans-serif;
-   font-size: 0.7rem;
-   letter-spacing: 3px;
-   padding: 10px 18px;
-   border-radius: 4px;
-   cursor: pointer;
-   display: flex;
-   align-items: center;
-   gap: 8px;
-   opacity: 0;
-   transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
- }
- #intro-overlay.play-intro .intro-skip {
-   animation: skipIn 0.4s ease 0.25s forwards;
- }
- .intro-skip:hover {
-   background: var(--primary);
-   color: #000;
-   box-shadow: 0 0 20px rgba(0, 242, 255, 0.35);
- }
- @keyframes skipIn {
-   from { opacity: 0; transform: translateY(8px); }
-   to { opacity: 1; transform: translateY(0); }
- }
- @keyframes introTextFade {
-   0% { opacity: 0; transform: scale(0.9); filter: blur(10px); }
    30% { opacity: 1; transform: scale(1); filter: blur(0px); }
    75% { opacity: 1; transform: scale(1); filter: blur(0px); }
    100% { opacity: 0; transform: scale(1.05); filter: blur(10px); }
@@ -1517,41 +1361,41 @@
    })();
    // ------------------------------------------
    const SCRIPTS = {
-     universal:         { title: 'Universal Script V.8',       img: './kscriptv73.png',             loadstring: `--[[ Universal V8 ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
+     universal:         { title: 'Universal Script V.8',       img: './kscriptv73.png',             loadstring: `--[[ Universal V8 ]]
 loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/Universal"))()` },
-     drivingempire:     { title: 'Driving Empire Script',      img: './Drive empire.png',           loadstring: `--[[ Driving Empire Script ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
+     drivingempire:     { title: 'Driving Empire Script',      img: './Drive empire.png',           loadstring: `--[[ Driving Empire Script ]]
 loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/Driving%20Empire"))()` },
-     emote18:           { title: '+18 Emote',                  img: './+18.png',                    loadstring: `--[[ +18 Script ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
+     emote18:           { title: '+18 Emote',                  img: './+18.png',                    loadstring: `--[[ +18 Script ]]
 loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/%2B18%20Script"))()` },
-     c00lkid:           { title: 'C00lkid Gui',                img: './coolkid.png',                loadstring: `--[[ c00lkid Script ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
+     c00lkid:           { title: 'C00lkid Gui',                img: './coolkid.png',                loadstring: `--[[ c00lkid Script ]]
 loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/c00lkid"))()` },
-     mm2:               { title: 'Murder Mystery 2 Script V5', img: './MM2 V5.png',                 loadstring: `--[[ MM2 Script V5 ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
+     mm2:               { title: 'Murder Mystery 2 Script V5', img: './MM2 V5.png',                 loadstring: `--[[ MM2 Script V5 ]]
 loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/Mm2%20V5"))()` },
-     fling:             { title: 'Fling Script',               img: './Fling.png',                  loadstring: `--[[ Fling Script ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
+     fling:             { title: 'Fling Script',               img: './Fling.png',                  loadstring: `--[[ Fling Script ]]
 loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/Fling"))()` },
-     carboost:          { title: 'Car-Motorcycle Script',      img: './Car Booster.png',            loadstring: `--[[ Car-Motorcycle Booster ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
+     carboost:          { title: 'Car-Motorcycle Script',      img: './Car Booster.png',            loadstring: `--[[ Car-Motorcycle Booster ]]
 loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/Car-Moto%20Booster"))()` },
-     autoclicker:       { title: 'Auto Clicker Script',        img: './AutoClick.png',              loadstring: `--[[ AutoClicker Script ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
+     autoclicker:       { title: 'Auto Clicker Script',        img: './AutoClick.png',              loadstring: `--[[ AutoClicker Script ]]
 loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/AutoClicker"))()` },
-     racesuit:          { title: 'Race Suit Script',           img: './Race Suit.png',              loadstring: `--[[ Race Suit Script ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
+     racesuit:          { title: 'Race Suit Script',           img: './Race Suit.png',              loadstring: `--[[ Race Suit Script ]]
 loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/Race%20Suit"))()` },
-     emote:             { title: 'Emote Script',               img: './Emote.png',                  loadstring: `--[[ Emote Script ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
+     emote:             { title: 'Emote Script',               img: './Emote.png',                  loadstring: `--[[ Emote Script ]]
 loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/Emote%20Script"))()` },
-     antifling:         { title: 'Anti Fling Script',          img: './Antifling.png',              loadstring: `--[[ Anti Fling Script ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
+     antifling:         { title: 'Anti Fling Script',          img: './Antifling.png',              loadstring: `--[[ Anti Fling Script ]]
 loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/AntiFling"))()` },
-     routefarm:         { title: 'Car-Moto Route Farm Script', img: './Route Farm.png',             loadstring: `--[[ Car/Moto Route Script ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
+     routefarm:         { title: 'Car-Moto Route Farm Script', img: './Route Farm.png',             loadstring: `--[[ Car/Moto Route Script ]]
 loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/Route%20Farm"))()` },
-     aimbot:            { title: 'Universal Aimbot Script',    img: './Universal Aimbot Script.png',loadstring: `--[[ Universal Fps Script ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
+     aimbot:            { title: 'Universal Aimbot Script',    img: './Universal Aimbot Script.png',loadstring: `--[[ Universal Fps Script ]]
 loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/Universal%20Fps"))()` },
-     bloxfruit:         { title: 'Blox Fruit Script',          img: './Bloxfruit.png',              loadstring: `--[[ BloxFruit ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
+     bloxfruit:         { title: 'Blox Fruit Script',          img: './Bloxfruit.png',              loadstring: `--[[ BloxFruit ]]
 loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/BloxFruit"))()` },
-     keystrokes:        { title: 'Keystrokes Script',          img: './Keystrokes.png',             loadstring: `--[[ Keystrokes Script ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
+     keystrokes:        { title: 'Keystrokes Script',          img: './Keystrokes.png',             loadstring: `--[[ Keystrokes Script ]]
 loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/Keystrokes"))()` },
-     restauranttycoon3: { title: 'Restaurant Tycoon 3 Script', img: './Restaurant Tycoon 3.png',    loadstring: `--[[ Restaurant Tycoon 3 ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
+     restauranttycoon3: { title: 'Restaurant Tycoon 3 Script', img: './Restaurant Tycoon 3.png',    loadstring: `--[[ Restaurant Tycoon 3 ]]
 loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/Restaurant%20Tycoon%203"))()` },
-     executorscript:    { title: 'Executor Script',            img: './Executor Script.png',        loadstring: `--[[ Kscript Executor ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
+     executorscript:    { title: 'Executor Script',            img: './Executor Script.png',        loadstring: `--[[ Kscript Executor ]]
 loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/Executor"))()` },
-     npcsniper:         { title: 'NPC Sniper Script',          img: './NPC Sniper.png',             loadstring: `--[[ NPC ]] --[[ https://kerimgg.github.io/kscript-gg/ ]]--
+     npcsniper:         { title: 'NPC Sniper Script',          img: './NPC Sniper.png',             loadstring: `--[[ NPC ]]
 loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscripts/refs/heads/main/NPC%20SN%C4%B0PER"))()` }
    };
 
