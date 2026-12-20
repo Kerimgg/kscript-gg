@@ -1695,37 +1695,24 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscript
      const fill = document.getElementById("gate-progress");
      const log = document.getElementById("gate-log");
      const intro = document.getElementById("intro-overlay");
-     const skipBtn = document.getElementById("intro-skip");
-     const INTRO_MS = 2000;
 
-     let introTimer = null;
-     let introFinished = false;
-
-     function finishIntro() {
-       if (introFinished) return;
-       introFinished = true;
-       clearTimeout(introTimer);
-       intro.style.opacity = "0";
-       intro.style.pointerEvents = "none";
-       setTimeout(() => { intro.style.display = "none"; }, 400);
-     }
-     function startIntro() {
-       showToast("✓ Cloudflare Verification Passed!");
+     function triggerIntro() {
+       showToast("✓ Access Granted! Loading Intro...");
        gate.style.display = "none";
+       
        intro.classList.add("play-intro");
-       introTimer = setTimeout(finishIntro, INTRO_MS);
+
+       setTimeout(() => {
+         intro.style.opacity = "0";
+         setTimeout(() => {
+           intro.style.display = "none";
+         }, 500);
+       }, 4000);
      }
 
-     skipBtn.addEventListener("click", finishIntro);
-     document.addEventListener("keydown", (e) => {
-       if (!introFinished && intro.classList.contains("play-intro") && (e.key === "Escape" || e.key === "Enter")) finishIntro();
-     });
-
-     // Zaten doğrulanmış: gate + intro tamamen atlanır
-     if (safeSessionGet("ks_verified") === "true") {
+     if (sessionStorage.getItem("ks_verified") === "true") {
        gate.style.display = "none";
-       intro.style.display = "none";
-       introFinished = true;
+       triggerIntro();
        return;
      }
 
@@ -1734,29 +1721,38 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/kscriptgg-bit/Kscript
        "Checking browser handshake...",
        "Access Granted! Redirecting..."
      ];
+
      let progress = 0;
      let logIndex = 0;
+
      const interval = setInterval(() => {
-       progress += Math.floor(Math.random() * 5) + 4; // 4-8
+       progress += Math.floor(Math.random() * 3) + 2; 
        if (progress > 100) progress = 100;
+
        fill.style.width = progress + "%";
+
        if (progress >= 35 && logIndex === 0) { logIndex = 1; }
        if (progress >= 75 && logIndex === 1) { logIndex = 2; }
+
        if (logIndex === 2) {
          log.innerHTML = `<i class="fa-solid fa-circle-check" style="color: #10b981;"></i> ${logs[logIndex]}`;
        } else {
          log.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> ${logs[logIndex]}`;
        }
+
        if (progress >= 100) {
          clearInterval(interval);
          setTimeout(() => {
            gate.style.opacity = "0";
            gate.style.transform = "scale(1.05)";
-           safeSessionSet("ks_verified", "true");
-           setTimeout(startIntro, 250);
-         }, 120);
+           sessionStorage.setItem("ks_verified", "true");
+           
+           setTimeout(() => {
+             triggerIntro();
+           }, 150);
+         }, 200);
        }
-     }, 40);
+     }, 60);
    });
 
    // ---- TOAST ----
